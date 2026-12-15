@@ -1,0 +1,138 @@
+/* section-gift-certificate — Figma node 424:102 (mobile, 375×482).
+   Only a mobile frame exists in Figma: tablet/desktop reuse the same
+   composition, just scaled up (see the media query at the bottom).
+
+   Deliberate deviations from Figma:
+   - Figma's frame fill is #f5efe5; the section uses --color-cream-pale
+     (#f6eee2) like its neighbours, so no visible seam between sections.
+   - Figma's envelope is one flattened photo (letter already inside). It is
+     split into two layers so the letter can slide out of the pocket:
+       gift-certificate-letter.webp   — the paper (plus a plain paper-tone
+                                        fill for the rows hidden behind the
+                                        pocket, so nothing shows when it
+                                        moves down)
+       gift-certificate-envelope.webp — everything else (back flaps + pocket)
+     Stacked at rest they recompose the original image 1:1. Both are exported
+     at 2× of the 375×416 slot, already cropped the way Figma crops the photo
+     (img 141.15% tall, top -35.48%). */
+
+.gift-certificate {
+  position: relative;
+  padding: 25px 0 26px;
+  background: var(--color-cream-pale);
+  /* The stage is a fixed 375px (Figma's coordinates); on narrower phones
+     its transparent side margins would otherwise widen the page. Nothing
+     sticky lives in here, so hiding overflow on this section is safe. */
+  overflow: hidden;
+}
+
+.gift-certificate__stage {
+  position: relative;
+  width: 375px;
+  height: 416px;
+  /* left/margin centring (not margin:auto) keeps it centred even on
+     phones narrower than 375px, where auto margins would collapse to 0. */
+  left: 50%;
+  margin-left: -187.5px;
+}
+
+.gift-certificate__letter,
+.gift-certificate__paper,
+.gift-certificate__envelope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The letter (paper + its text) moves as one piece, under the envelope. */
+.gift-certificate__letter {
+  z-index: 0;
+}
+
+.gift-certificate__envelope {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gift-certificate__title {
+  position: absolute;
+  top: 33px;
+  left: calc(50% + 0.5px);
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: 'Kudryashev Display', serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 0.92;
+  letter-spacing: -0.32px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-navy);
+}
+
+.gift-certificate__text {
+  position: absolute;
+  top: 103px;
+  left: 50%;
+  width: 263px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.1;
+  letter-spacing: -0.16px;
+  text-align: center;
+  color: var(--color-navy-70);
+}
+
+/* Wax seal: 99.389px rotated bounding box in Figma, the image itself is
+   90.615px turned -5.86deg inside it. */
+.gift-certificate__seal {
+  position: absolute;
+  z-index: 2;
+  top: calc(221px + (99.389px - 90.615px) / 2);
+  left: calc(138px + (99.389px - 90.615px) / 2);
+  width: 90.615px;
+  height: 90.615px;
+  transform: rotate(-5.86deg);
+  pointer-events: none;
+}
+
+/* Figma: 287×61 pill, centred +4px, its top 46px above the stage's bottom
+   (overlapping the envelope). Sentence case 16px — unlike the site's
+   default uppercase 17px .btn-cta. */
+.gift-certificate__cta {
+  display: flex;
+  position: relative;
+  z-index: 3;
+  left: 4px;
+  width: 287px;
+  max-width: calc(100% - 32px);
+  height: 61px;
+  margin: -46px auto 0;
+  padding: 10px;
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  text-transform: none;
+  color: var(--color-cream);
+}
+
+/* No desktop frame in Figma — scale the mobile composition up as a whole
+   so its proportions stay exact. */
+@media (min-width: 768px) {
+  .gift-certificate {
+    padding: 40px 0 56px;
+  }
+
+  .gift-certificate__inner {
+    zoom: 1.25;
+  }
+}
+
+@media (min-width: 1180px) {
+  .gift-certificate__inner {
+    zoom: 1.4;
+  }
+}

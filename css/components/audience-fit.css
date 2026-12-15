@@ -75,6 +75,20 @@
   pointer-events: none;
 }
 
+/* On mobile the viewport only shows a ~320-420px sliver of this fixed
+   1440px-wide graphic (same asset as .hero__torn-edge used before its own
+   dedicated symmetric replacement — see hero.css), and the canvas's literal
+   centerline doesn't land on a symmetric point of the artwork itself: the
+   crop read visibly lopsided (high on one side, dipping low on the other).
+   +30px centers the actual visible dip in that sliver instead — checked
+   empirically (Playwright, 320-414px). Scoped to <768px only; tablet/
+   desktop already show enough of the canvas to read balanced unshifted. */
+@media (max-width: 767.98px) {
+  .audience-fit__torn-edge--bottom {
+    left: calc(50% - 30px);
+  }
+}
+
 @media (min-width: 1440px) {
   .audience-fit__torn-edge--top,
   .audience-fit__torn-edge--bottom {

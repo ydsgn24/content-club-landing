@@ -40,6 +40,22 @@
   color: var(--color-navy);
 }
 
+/* "Комьюнити по городам" title only — forces the wrap after "по" on
+   mobile instead of leaving it to the browser (matched the natural wrap at
+   every mobile width already, this just locks it in so it can't drift if
+   the card width or font changes later). Hidden by default since the
+   title fits on one line from tablet width up (accordion-group grows past
+   this text's own natural width there). */
+.accordion-item__title-break {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .accordion-item__title-break {
+    display: inline;
+  }
+}
+
 .accordion-item__subtitle {
   margin: 0;
   font-family: 'Jost', sans-serif;

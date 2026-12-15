@@ -28,11 +28,12 @@
 /* Fixed at its native 1440px design width — not scaled to fit narrower
    viewports, just centered and cropped by .video-teaser's own overflow:hidden.
    Only stretches (proportionally) once the viewport itself exceeds 1440px.
-   The stripe photo itself is much shorter than the section, so it's tiled
-   vertically (it's a seamless repeat) to cover the full height. No fade at
-   the bottom — the stripes are vertical bands (position only varies by X,
-   not Y), and section-club-contents right below uses the same width/position
-   rule, so the pattern just continues across the seam instead of restarting. */
+   background-photo.webp is a 1440×1053 export of the Desktop frame's own
+   background — 1053 exactly matches this section's desktop aspect-ratio
+   (1440/1053 below), and it already fades to the section's own
+   --color-cream-pale at its bottom edge, so it's placed once (no-repeat,
+   top center) and the section's own background-color covers the rest below
+   it on any taller/narrower viewport instead of tiling it. */
 .video-teaser__bg {
   position: absolute;
   left: 50%;
@@ -42,10 +43,26 @@
   max-width: none;
   transform: translateX(-50%);
   pointer-events: none;
-  background-image: url('../../images/фон.webp');
-  background-repeat: repeat-y;
+  background-image: url('../../images/background-photo.webp');
+  background-repeat: no-repeat;
   background-position: top center;
   background-size: 1440px auto;
+}
+
+/* background-photom.webp swaps in for mobile: plain stripes with no
+   baked-in bottom fade (unlike background-photo.webp, which is a 1:1
+   export of the Desktop frame's own 1053px-tall background and doesn't
+   need to repeat). Mobile's aspect-ratio runs the section much taller
+   relative to its width than desktop, so the fade-free mobile asset
+   tiles vertically to cover it instead — its stripes have no variation
+   along Y, so repeat-y is seamless. Placed after the base rule above (not
+   in the earlier <768px block with .video-teaser's own margin-top) so it
+   actually wins the cascade — same specificity, later in source order. */
+@media (max-width: 767.98px) {
+  .video-teaser__bg {
+    background-image: url('../../images/background-photom.webp');
+    background-repeat: repeat-y;
+  }
 }
 
 @media (min-width: 1440px) {
@@ -119,8 +136,15 @@
      past the text width. max-width:none overrides base.css's global
      `img { max-width: 100% }` reset, which otherwise clamps this down
      to its 343px-wide ancestor (.video-teaser__content) — the actual
-     bug behind the plate looking stuck at the old smaller size. */
-  width: min(99vw, 770px);
+     bug behind the plate looking stuck at the old smaller size.
+     Capped at 340px (not 770px): at the 99vw rate, anything past ~400px
+     of mobile viewport grows the plate's fixed 2.92:1-ratio height past
+     the fixed 39px gap above it, eating into .video-teaser__heading —
+     measured up to 71px of real overlap at 767px (empirically, Playwright).
+     340px keeps every mobile width (320–767.98) clear, and is close
+     enough to the un-capped 371px at the 375px design width that the
+     bleed-past-the-text-column look is unchanged there. */
+  width: min(99vw, 340px);
   max-width: none;
   height: auto;
   transform: translate(-50%, -50%);

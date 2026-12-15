@@ -28,7 +28,11 @@
 
 /* Same fixed-1440px-width, crop-below/scale-above-1440 rule as the other
    striped backgrounds on the site, faded into the section's own cream-pale
-   near the bottom instead of a hard cutoff. */
+   near the bottom instead of a hard cutoff. Same background-photo.webp
+   asset as .video-teaser__bg (see video-teaser.css) — only the top 400px
+   of its 1053px height ever shows here, well above where its own baked-in
+   fade starts, so this box's own mask-image still does the fading; no
+   need for repeat since the box is shorter than the image either way. */
 .club-contents__bg {
   position: absolute;
   left: 50%;
@@ -38,8 +42,8 @@
   max-width: none;
   transform: translateX(-50%);
   pointer-events: none;
-  background-image: url('../../images/фон.webp');
-  background-repeat: repeat-y;
+  background-image: url('../../images/background-photo.webp');
+  background-repeat: no-repeat;
   background-position: top center;
   background-size: 1440px auto;
   -webkit-mask-image: linear-gradient(180deg, black 0%, black 55%, transparent 100%);
@@ -57,27 +61,33 @@
 
 .club-contents__intro {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
 }
 
-.club-contents__icon {
-  display: block;
-  width: 193px;
-  height: 65px;
-}
+/* Figma node 403:66 "Что внутри клуба?" — replaces the old hand-drawn
+   "Insides" wordmark SVG (mismatched English placeholder text) with the
+   real heading, set live in Classica Two per the design instead of a
+   rasterized graphic. No responsive override: Figma sizes this the same
+   fixed 34px across breakpoints, same as the wordmark it replaces.
 
-.club-contents__icon-caption {
+   UA copy ("Що всередині клубу?") needs "і" — a glyph Classica Two.ttf
+   doesn't have (see the same substitution already documented on
+   .keyhole-bonus__title in keyhole-bonus.css). index-ua*.html swap that
+   letter for the Latin "i" (same shape) directly in the text. */
+.club-contents__heading {
   margin: 0;
-  font-family: 'Jost', sans-serif;
-  font-size: 16px;
+  margin-top: 30px;
+  font-family: 'Classica Two', serif;
+  font-size: 40px;
   font-weight: 400;
   line-height: 1.1;
-  letter-spacing: -0.16px;
+  letter-spacing: -0.34px;
   color: var(--color-navy);
   text-align: center;
+  -webkit-text-stroke: 0.6px var(--color-navy);
 }
 
 /* Figma node 236:85 "image 63345919" — a decorative badge/plate sitting
@@ -89,7 +99,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 64px 0 0;
+  margin: 28px 0 0;
 }
 
 .club-contents__offer-badge {
@@ -101,8 +111,14 @@
      (not the narrow text column) since the plate is meant to bleed
      past the text width. max-width:none overrides base.css's global
      `img { max-width: 100% }` reset (see the matching note on
-     .video-teaser__description-badge, where this actually bit). */
-  width: min(90vw, 700px);
+     .video-teaser__description-badge, where this actually bit).
+     Capped at 300px (not 700px): same bug as .video-teaser__description-badge
+     — at the 90vw rate this plate's fixed 350:120 ratio grows taller than
+     .club-contents__offer-wrap's fixed 28px margin-top can clear, crashing
+     into .club-contents__heading above (measured up to 72px of overlap at
+     767px, empirically). 300px keeps that down to a few px across the
+     whole mobile range (320–767.98), instead of it growing unbounded. */
+  width: min(90vw, 300px);
   max-width: none;
   height: auto;
   aspect-ratio: 350 / 120;
@@ -169,6 +185,20 @@
     padding: 0 24px;
   }
 
+  /* Tablet drops the striped decoration too, same as desktop — .club-contents
+     already sets the same var(--color-cream-pale) as body's own site-wide
+     background (base.css), so hiding this just exposes that plain
+     background. */
+  .club-contents__bg {
+    display: none;
+  }
+
+  /* Resets the mobile-only extra 16px (32px total) back to 16px — tablet/
+     desktop position unchanged from before the mobile-specific bump. */
+  .club-contents__heading {
+    margin-top: 16px;
+  }
+
   /* Same overlap bug already fixed for desktop below, just never given its
      own tablet override: the mobile-sized plate (up to 700px) overshoots
      this breakpoint's fixed vertical gaps (intro→offer-wrap margin-top:64px,
@@ -195,6 +225,11 @@
 @media (min-width: 1180px) {
   .club-contents {
     margin-top: -58px;
+  }
+
+  .club-contents__heading {
+    font-size: 56px;
+    -webkit-text-stroke: 1px var(--color-navy);
   }
 
   .accordion-group,

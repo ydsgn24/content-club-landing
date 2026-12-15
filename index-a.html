@@ -31,26 +31,32 @@
     gtag('config', 'G-LZFH7NNCCK');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Content Club</title>
+  <title>Content Club — закрытый клуб для роста в Instagram</title>
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <meta name="description" content="Content Club — закрытое сообщество Instagram-блогерки с 90k+ подписчиков. Практические материалы, разборы и поддержка для роста личного бренда в Instagram. Тарифы от 25€/мес." />
-  <link rel="canonical" href="index.html" />
-  <link rel="alternate" hreflang="ru" href="index.html" />
-  <link rel="alternate" hreflang="uk" href="index-ua.html" />
-  <!-- og:image/twitter:image use a relative path — swap in an absolute
-       https://... URL (with the production domain) once it's known, since
-       Facebook/Twitter's own scrapers don't reliably resolve relative
-       image URLs. og:url intentionally omitted for the same reason. -->
+  <link rel="canonical" href="https://yuvladi.contentclubbers.com/" />
+  <link rel="alternate" hreflang="ru" href="https://yuvladi.contentclubbers.com/" />
+  <link rel="alternate" hreflang="uk" href="https://yuvladi.contentclubbers.com/index-ua.html" />
+  <link rel="alternate" hreflang="x-default" href="https://yuvladi.contentclubbers.com/" />
+  <!-- Social preview: og-cover.jpg is a 1200×630 JPG crop of the hero photo.
+       Absolute URLs on purpose — Facebook/Telegram scrapers don't resolve
+       relative image paths. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Content Club" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="Content Club" />
+  <meta property="og:title" content="Content Club — закрытый клуб для роста в Instagram" />
   <meta property="og:description" content="Content Club — закрытое сообщество Instagram-блогерки с 90k+ подписчиков. Практические материалы, разборы и поддержка для роста личного бренда в Instagram. Тарифы от 25€/мес." />
-  <meta property="og:image" content="images/фон Юля.webp" />
+  <meta property="og:url" content="https://yuvladi.contentclubbers.com/" />
+  <meta property="og:image" content="https://yuvladi.contentclubbers.com/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Content Club" />
+  <meta name="twitter:title" content="Content Club — закрытый клуб для роста в Instagram" />
   <meta name="twitter:description" content="Content Club — закрытое сообщество Instagram-блогерки с 90k+ подписчиков. Практические материалы, разборы и поддержка для роста личного бренда в Instagram. Тарифы от 25€/мес." />
-  <meta name="twitter:image" content="images/фон Юля.webp" />
+  <meta name="twitter:image" content="https://yuvladi.contentclubbers.com/images/og-cover.jpg" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Content Club — закрытый клуб для роста в Instagram", "description": "Content Club — закрытое сообщество Instagram-блогерки с 90k+ подписчиков. Практические материалы, разборы и поддержка для роста личного бренда в Instagram. Тарифы от 25€/мес.", "url": "https://yuvladi.contentclubbers.com/", "inLanguage": "ru", "image": "https://yuvladi.contentclubbers.com/images/og-cover.jpg", "isPartOf": {"@type": "WebSite", "name": "Content Club", "url": "https://yuvladi.contentclubbers.com/"}}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet" />
@@ -60,11 +66,12 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components/button.css" />
   <link rel="stylesheet" href="css/components/hero.css" />
-  <link rel="stylesheet" href="css/components/video-teaser.css" />
+  <link rel="stylesheet" href="css/components/video-teaser.css?v=2" />
   <link rel="stylesheet" href="css/components/video-modal.css" />
   <link rel="stylesheet" href="css/components/tariff-modal.css" />
   <link rel="stylesheet" href="css/components/accordion.css" />
-  <link rel="stylesheet" href="css/components/club-contents.css" />
+  <link rel="stylesheet" href="css/components/club-contents.css?v=2" />
+  <link rel="stylesheet" href="css/components/gift-certificate.css" />
   <link rel="stylesheet" href="css/components/audience-fit.css" />
   <link rel="stylesheet" href="css/components/testimonials.css" />
   <link rel="stylesheet" href="css/components/founder-intro.css" />
@@ -82,8 +89,8 @@
 
   <section class="hero" aria-label="Приветствие">
     <picture>
-      <source media="(max-width: 767.98px)" srcset="images/hero-bg-mobile.png" />
-      <img loading="eager" class="hero__bg" src="images/фон Юля.webp" alt="Основательница Content Club в винтажном интерьере с золотой лепниной" />
+      <source media="(max-width: 767.98px)" srcset="images/hero-bg-mobile.webp" />
+      <img loading="eager" fetchpriority="high" class="hero__bg" src="images/фон Юля.webp" alt="Основательница Content Club в винтажном интерьере с золотой лепниной" />
     </picture>
     <nav class="hero__lang-switch" aria-label="Выбор языка">
       <a href="index-ua-a.html">UA</a>
@@ -112,7 +119,7 @@
 
     <p class="hero__social-proof">700+ участниц из Одессы, Лиссабона, Лондона, Барселоны, Берлина и ещё десятков городов</p>
 
-    <img loading="eager" class="hero__torn-edge" src="images/край 1.webp" alt="" />
+    <img loading="eager" class="hero__torn-edge" src="images/torn-edge-decoration.png" alt="" />
   </section>
 
   <section class="video-teaser" aria-label="Видео-экскурсия по клубу">
@@ -122,14 +129,14 @@
       <div class="video-teaser__content">
         <h2 class="video-teaser__heading">Не хотите<br />читать?</h2>
         <div class="video-teaser__description-wrap">
-          <img loading="eager" class="video-teaser__description-badge" src="images/image 63345919.png" alt="" aria-hidden="true" />
+          <img loading="lazy" class="video-teaser__description-badge" src="images/image 63345919.png" alt="" aria-hidden="true" />
           <p class="video-teaser__description">Видео-экскурсия <strong>на 4 минуты</strong> с обзором всех веток клуба</p>
         </div>
       </div>
 
       <button class="video-teaser__watch" type="button">
-        <img loading="eager" class="video-teaser__photo" src="images/photo.webp" alt="" />
-        <img loading="eager" class="video-teaser__frame" src="images/photo-frame-mask.webp" alt="" />
+        <img loading="lazy" class="video-teaser__photo" src="images/photo.webp" alt="" />
+        <img loading="lazy" class="video-teaser__frame" src="images/photo-frame-mask.webp" alt="" />
         <span class="video-teaser__play-glow" aria-hidden="true"></span>
         <span class="video-teaser__play-circle" aria-hidden="true"></span>
         <span class="video-teaser__play-triangle" aria-hidden="true"></span>
@@ -142,17 +149,16 @@
     <div class="club-contents__bg" aria-hidden="true"></div>
 
     <div class="club-contents__intro">
-      <img loading="eager" class="club-contents__icon" src="images/icon-whats-inside.svg" alt="Insides" />
-      <p class="club-contents__icon-caption">что внутри клуба?</p>
+      <p class="club-contents__heading">Что внутри<br />клуба?</p>
     </div>
 
     <div class="club-contents__offer-wrap">
-      <img loading="eager" class="club-contents__offer-badge" src="images/image 63345919.png" alt="" aria-hidden="true" />
-      <p class="club-contents__offer">За 20 евро<br />вы получаете:</p>
+      <img loading="lazy" class="club-contents__offer-badge" src="images/image 63345919.png" alt="" aria-hidden="true" />
+      <p class="club-contents__offer">За 25 евро<br />вы получаете:</p>
     </div>
 
     <div class="club-contents__list">
-      <img loading="eager" class="club-contents__photo-collage" src="images/Frame 1484578932.webp" alt="Коллаж из фото участниц клуба" />
+      <img loading="lazy" class="club-contents__photo-collage" src="images/Frame 1484578932.webp" alt="Коллаж из фото участниц клуба" />
 
       <div class="accordion-group">
         <details class="accordion-item" name="room-accordion" open>
@@ -225,7 +231,7 @@
         <details class="accordion-item" name="room-accordion">
           <summary class="accordion-item__summary">
             <span class="accordion-item__heading">
-              <span class="accordion-item__title">Комьюнити по городам 🌍/span>
+              <span class="accordion-item__title">Комьюнити по<br class="accordion-item__title-break" /> городам 🌍</span>
               <p class="accordion-item__subtitle">От Одессы до Нью-Йорка, 20+ городов, где можно найти партнёра для съёмок или встречу на кофе в эмиграции.</p>
             </span>
             <span class="accordion-item__icon" aria-hidden="true"></span>
@@ -238,7 +244,7 @@
 
       <div class="club-cards">
         <div class="club-card">
-          <img loading="eager" class="club-card__sticker" src="images/content-group.webp" alt="" aria-hidden="true" />
+          <img loading="lazy" class="club-card__sticker" src="images/content-group.webp" alt="" aria-hidden="true" />
           <h3 class="club-card__title">Гостиная 🫖</h3>
           <p class="club-card__description">Ветка для знакомств и живых разговоров на любые темы.</p>
         </div>
@@ -253,49 +259,66 @@
     <a class="btn-cta club-contents__cta" href="#pricing">Вступить в клуб</a>
   </section>
 
+  <section class="gift-certificate" aria-label="Подарочный сертификат">
+    <div class="gift-certificate__inner">
+      <div class="gift-certificate__stage">
+        <div class="gift-certificate__letter">
+          <img loading="lazy" class="gift-certificate__paper" src="images/gift-certificate-letter.webp" alt="" aria-hidden="true" width="375" height="416" />
+          <h2 class="gift-certificate__title">Подарочный<br />сертификат</h2>
+          <p class="gift-certificate__text">Хотите сделать подарок своему близкому? Поспособствуйте его проявленности, оформите сертификат на 1, 3, 6 или 12 месяцев.</p>
+        </div>
+        <img loading="lazy" class="gift-certificate__envelope" src="images/gift-certificate-envelope.webp" alt="" aria-hidden="true" width="375" height="416" />
+        <img loading="lazy" class="gift-certificate__seal" src="images/gift-certificate-seal.webp" alt="" aria-hidden="true" width="91" height="91" />
+      </div>
+
+      <!-- TODO: replace #pricing with the gift-certificate checkout link -->
+      <a class="btn-cta gift-certificate__cta" href="#pricing">Купить «Подарочный сертификат»</a>
+    </div>
+  </section>
+
   <section class="audience-fit" aria-label="Для кого этот клуб">
     <div class="audience-fit__pin">
       <div class="audience-fit__photo-wrap">
-        <img loading="eager" class="audience-fit__torn-edge audience-fit__torn-edge--top" src="images/край 2.webp" alt="" aria-hidden="true" />
-        <img loading="eager" class="audience-fit__bg" src="images/decorative-blur-background-1.webp" alt="" aria-hidden="true" />
-        <img loading="eager" class="audience-fit__torn-edge audience-fit__torn-edge--bottom" src="images/край 2.webp" alt="" aria-hidden="true" />
+        <img loading="lazy" class="audience-fit__torn-edge audience-fit__torn-edge--top" src="images/край 2.webp" alt="" aria-hidden="true" />
+        <img loading="lazy" class="audience-fit__bg" src="images/decorative-blur-background-1.webp" alt="" aria-hidden="true" />
+        <img loading="lazy" class="audience-fit__torn-edge audience-fit__torn-edge--bottom" src="images/край 2.webp" alt="" aria-hidden="true" />
       </div>
-      <img loading="eager" class="audience-fit__chandelier" src="images/Group 21.webp" alt="" />
+      <img loading="lazy" class="audience-fit__chandelier" src="images/Group 21.webp" alt="" />
       <h2 class="audience-fit__heading">Для кого<br />этот клуб</h2>
     </div>
 
     <div class="audience-fit__stack">
       <article class="audience-card audience-card--seekers">
         <img loading="eager" class="audience-card__shape" src="images/card-shape-seekers.svg" alt="" aria-hidden="true" />
-        <img loading="eager" class="audience-card__icon" src="images/audience-icon-seekers.webp" alt="" />
+        <img loading="lazy" class="audience-card__icon" src="images/audience-icon-seekers.webp" alt="" />
         <h3 class="audience-card__title">Для ищущих</h3>
         <p class="audience-card__text">Для тех, кто ещё не развивает личный бренд, но ищет наполняющее и развивающееся окружение</p>
       </article>
 
       <article class="audience-card audience-card--bloggers">
         <img loading="eager" class="audience-card__shape" src="images/card-shape-bloggers.svg" alt="" aria-hidden="true" />
-        <img loading="eager" class="audience-card__icon" src="images/audience-icon-bloggers.webp" alt="" />
+        <img loading="lazy" class="audience-card__icon" src="images/audience-icon-bloggers.webp" alt="" />
         <h3 class="audience-card__title">Для блогеров</h3>
         <p class="audience-card__text">Для блогеров на всех этапах развития: от начинающих до практикующих</p>
       </article>
 
       <article class="audience-card audience-card--experts">
         <img loading="eager" class="audience-card__shape" src="images/card-shape-experts.svg" alt="" aria-hidden="true" />
-        <img loading="eager" class="audience-card__icon" src="images/audience-icon-experts.webp" alt="" />
+        <img loading="lazy" class="audience-card__icon" src="images/audience-icon-experts.webp" alt="" />
         <h3 class="audience-card__title">Для экспертов</h3>
         <p class="audience-card__text">Для экспертов, которые хотят упаковать страницу под органическую монетизацию, научиться находить клиентов через reels и совершенствоваться в продажах</p>
       </article>
 
       <article class="audience-card audience-card--entrepreneurs">
         <img loading="eager" class="audience-card__shape" src="images/card-shape-entrepreneurs.svg" alt="" aria-hidden="true" />
-        <img loading="eager" class="audience-card__icon" src="images/audience-icon-entrepreneurs.webp" alt="" />
+        <img loading="lazy" class="audience-card__icon" src="images/audience-icon-entrepreneurs.webp" alt="" />
         <h3 class="audience-card__title">Для предпринимателей</h3>
         <p class="audience-card__text">Для предпринимателей, которые хотят усилить влияние личного бренда и использовать его как дополнительный канал продаж</p>
       </article>
 
       <article class="audience-card audience-card--specialists">
         <img loading="eager" class="audience-card__shape" src="images/card-shape-specialists.svg" alt="" aria-hidden="true" />
-        <img loading="eager" class="audience-card__icon" src="images/audience-icon-specialists.webp" alt="" />
+        <img loading="lazy" class="audience-card__icon" src="images/audience-icon-specialists.webp" alt="" />
         <h3 class="audience-card__title">Для специалистов</h3>
         <p class="audience-card__text">Для smm-специалистов, которые хотят выйти на новый уровень работы с клиентами</p>
       </article>
@@ -321,7 +344,7 @@
           <img loading="eager" class="testimonials__stage-photo" src="images/отзыв 7.webp" alt="Скриншот отзыва участницы клуба 7" />
           <img loading="eager" class="testimonials__stage-photo" src="images/отзыв 8.webp" alt="Скриншот отзыва участницы клуба 8" />
         </div>
-        <img loading="eager" class="testimonials__stage-frame" src="images/рамка.webp" alt="" aria-hidden="true" />
+        <img loading="lazy" class="testimonials__stage-frame" src="images/рамка.webp" alt="" aria-hidden="true" />
       </div>
 
       <ul class="testimonials__track">
@@ -384,11 +407,11 @@
     <p class="founder-intro__eyebrow">Who is</p>
     <img loading="eager" class="founder-intro__logo" src="images/logo-wordmark.svg" alt="Yuvladi" />
 
-    <img loading="eager" class="founder-intro__collage" src="images/founder-bio-photo-collage-alt-draft.webp" alt="Коллаж из личных фотографий Юли: инста-профиль, кадры из будней в Лиссабоне" />
+    <img loading="lazy" class="founder-intro__collage" src="images/founder-bio-photo-collage-alt-draft.webp" alt="Коллаж из личных фотографий Юли: инста-профиль, кадры из будней в Лиссабоне" />
 
     <div class="founder-intro__letter">
       <div class="founder-intro__paper-wrap">
-        <img loading="eager" class="founder-intro__paper" src="images/founder-bio-photo-stack.webp" alt="" aria-hidden="true" />
+        <img loading="lazy" class="founder-intro__paper" src="images/founder-bio-photo-stack.webp" alt="" aria-hidden="true" />
 
         <div class="founder-intro__block founder-intro__block--1">
           <p class="founder-intro__quote">&laquo; Привет, мой дорогой читатель</p>
@@ -408,7 +431,7 @@
         <p class="founder-intro__invite">Приглашаю вас стать частью нашей большой семьи! &raquo;</p>
       </div>
 
-      <img loading="eager" class="founder-intro__badge" src="images/brosh.webp" alt="Печать клуба Content Club, основан в 2025 году" />
+      <img loading="lazy" class="founder-intro__badge" src="images/brosh.webp" alt="Печать клуба Content Club, основан в 2025 году" />
     </div>
   </section>
 
@@ -479,7 +502,7 @@
   <section class="objections" aria-label="Подойдёт ли мне клуб, если я не развиваю личный бренд?">
     <h2 class="objections__title">Подойдёт ли мне клуб, если я не развиваю личный бренд?</h2>
     <p class="objections__answer">Однозначно! Здесь вы найдёте людей, которые стремятся к развитию во всех направлениях. Каждую неделю у нас проходят эфиры с лидерами ниш с целью интеллектуального и эстетического наполнения: этикет, искусство, маркетинг, психология, бизнес, ai — мы изучаем то, что актуально сегодня, и что наполняет душу.</p>
-    <img loading="eager" class="objections__torn-edge" src="images/край 2.webp" alt="" aria-hidden="true" />
+    <img loading="lazy" class="objections__torn-edge" src="images/край 2.webp" alt="" aria-hidden="true" />
   </section>
 
   <section class="pricing" id="pricing" aria-label="Тарифы">
@@ -488,7 +511,7 @@
 
     <div class="pricing__list">
       <article class="pricing__card pricing__card--1m">
-        <img loading="eager" class="pricing__card-header" src="images/content-frame-1.webp" alt="1 месяц" />
+        <img loading="lazy" class="pricing__card-header" src="images/content-frame-1.webp" alt="1 месяц" />
         <div class="pricing__card-body">
           <p class="pricing__desc"><strong>Полный доступ к материалам</strong> клуба с ежемесячным продлением<br /><br />(отменить можно в любой момент)</p>
           <p class="pricing__desc pricing__desc--desktop"><strong>Полный доступ</strong><br />ко всем комнатам клуба.</p>
@@ -498,7 +521,7 @@
       </article>
 
       <article class="pricing__card pricing__card--3m">
-        <img loading="eager" class="pricing__card-header" src="images/content-frame-1-1.webp" alt="3 месяца" />
+        <img loading="lazy" class="pricing__card-header" src="images/content-frame-1-1.webp" alt="3 месяца" />
         <div class="pricing__card-body">
           <p class="pricing__desc"><strong>Полный доступ к материалам</strong> клуба с продлением раз в 3 месяца<br /><br />(отменить можно в любой момент)</p>
           <p class="pricing__desc pricing__desc--desktop"><strong>Полный доступ</strong><br />на 90 дней</p>
@@ -508,7 +531,7 @@
       </article>
 
       <article class="pricing__card pricing__card--6m">
-        <img loading="eager" class="pricing__card-header" src="images/content-frame-1-2.webp" alt="6 месяцев" />
+        <img loading="lazy" class="pricing__card-header" src="images/content-frame-1-2.webp" alt="6 месяцев" />
         <div class="pricing__card-body">
           <p class="pricing__desc"><strong>Полный доступ к материалам</strong> клуба с продлением раз в 6 месяцев<br /><br />(отменить можно в любой момент)</p>
           <p class="pricing__desc pricing__desc--desktop"><strong>Полный доступ</strong><br />на полгода</p>
@@ -518,14 +541,14 @@
       </article>
 
       <article class="pricing__card pricing__card--12m">
-        <img loading="eager" class="pricing__card-header" src="images/content-frame-1-3.webp" alt="12 месяцев" />
+        <img loading="lazy" class="pricing__card-header" src="images/content-frame-1-3.webp" alt="12 месяцев" />
         <div class="pricing__card-body">
           <p class="pricing__desc">Полный доступ к клубу<br />на целый год</p>
           <p class="pricing__desc pricing__desc--desktop">Полный доступ к клубу<br />на целый год</p>
           <p class="pricing__price"><span class="pricing__amount">240</span><span class="pricing__currency">€</span></p>
           <button class="btn-cta" type="button" data-open-tariff-modal="12m">Вступить в клуб</button>
         </div>
-        <img loading="eager" class="pricing__badge pricing__badge--12m" src="images/40 ру.png" alt="Экономия 40 евро" />
+        <img loading="lazy" class="pricing__badge pricing__badge--12m" src="images/40 ру.png" alt="Экономия 40 евро" />
       </article>
     </div>
 
@@ -536,7 +559,7 @@
     <div class="keyhole-bonus__pin">
       <div class="keyhole-bonus__photo">
         <div class="keyhole-bonus__photo-frame">
-          <img loading="eager" src="images/Frame 1484578930.webp" alt="" aria-hidden="true" />
+          <img loading="lazy" src="images/Frame 1484578930.webp" alt="" aria-hidden="true" />
         </div>
       </div>
 
@@ -548,8 +571,8 @@
           <p>пробный период</p>
           <p class="keyhole-bonus__on-badge">
             на
-            <img loading="eager" class="keyhole-bonus__badge keyhole-bonus__badge--mobile" src="images/Group 6.png" alt="24 часа" width="106" height="44" />
-            <img loading="eager" class="keyhole-bonus__badge keyhole-bonus__badge--desktop" src="images/Group 6.png" alt="24 часа" width="163" height="67" />
+            <img loading="lazy" class="keyhole-bonus__badge keyhole-bonus__badge--mobile" src="images/Group 6.png" alt="24 часа" width="106" height="44" />
+            <img loading="lazy" class="keyhole-bonus__badge keyhole-bonus__badge--desktop" src="images/Group 6.png" alt="24 часа" width="163" height="67" />
           </p>
         </div>
 
@@ -659,14 +682,14 @@
   </section>
 
   <section class="closing-cta" aria-label="Присоединяйтесь к клубу">
-    <img loading="eager" class="closing-cta__angel" src="images/icon-angel.webp" alt="" aria-hidden="true" />
+    <img loading="lazy" class="closing-cta__angel" src="images/icon-angel.webp" alt="" aria-hidden="true" />
 
     <h2 class="closing-cta__heading closing-cta__heading--mobile">Я люблю говорить, что мечта — это отголосок нашего потенциала, <mark>а цель — это мечта</mark>, за которую вы взяли ответственность.</h2>
     <p class="closing-cta__heading closing-cta__heading--desktop">Я не буду вас дожимать. Если вы дочитали досюда, <mark>вам уже не нужны мои аргументы,</mark> нужен только момент, когда вы перестанете совещаться с собой и просто попробуете.</p>
 
     <p class="closing-cta__text closing-cta__text--mobile">Если вы дочитали до этого момента, значит, развитие личного бренда или поиск поддерживающего окружения — это то, что просит ваш потенциал.</p>
 
-    <img loading="eager" class="closing-cta__collage" src="images/Frame 1484578931.webp" alt="Полароид с фото участницы клуба и восковая печать" />
+    <img loading="lazy" class="closing-cta__collage" src="images/Frame 1484578931.webp" alt="Полароид с фото участницы клуба и восковая печать" />
 
     <p class="closing-cta__text closing-cta__text--desktop">Клуб никуда не денется, и я тоже, <mark>но каждый отложенный месяц</mark> — это месяц, который вы прожили, наблюдая за чужими блогами вместо того, чтобы вести свой.</p>
 
@@ -682,8 +705,8 @@
 
   <footer class="site-footer">
     <div class="site-footer__hands" aria-hidden="true">
-      <img loading="eager" class="site-footer__hand site-footer__hand--left" src="images/decorative-blur-background-1 2.webp" alt="" />
-      <img loading="eager" class="site-footer__hand site-footer__hand--right" src="images/decorative-blur-background.webp" alt="" />
+      <img loading="lazy" class="site-footer__hand site-footer__hand--left" src="images/decorative-blur-background-1 2.webp" alt="" />
+      <img loading="lazy" class="site-footer__hand site-footer__hand--right" src="images/decorative-blur-background.webp" alt="" />
     </div>
 
     <p class="site-footer__requisites">
@@ -713,7 +736,7 @@
 
     <p class="tariff-modal__notice">Клуб открыт для украиноязычных и русскоязычных участников со всего мира, кроме граждан РФ и РБ, а также лиц, ведущих рабочие отношения с этими странами.</p>
 
-    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/hJKrDSnUW0OzRCgc">
+    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/GamHyI3GxcGbF8GY">
       <input class="tariff-modal__input" type="text" name="name" placeholder="Ваше Имя" autocomplete="name" required />
 
       <div class="tariff-modal__checks">
@@ -743,7 +766,7 @@
 
     <p class="tariff-modal__notice">Клуб открыт для украиноязычных и русскоязычных участников со всего мира, кроме граждан РФ и РБ, а также лиц, ведущих рабочие отношения с этими странами.</p>
 
-    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/FM8vpuBlc9Mb6kbl">
+    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/Vf43TDR4UT8VgRZw">
       <input class="tariff-modal__input" type="text" name="name" placeholder="Ваше Имя" autocomplete="name" required />
 
       <div class="tariff-modal__checks">
@@ -773,7 +796,7 @@
 
     <p class="tariff-modal__notice">Клуб открыт для украиноязычных и русскоязычных участников со всего мира, кроме граждан РФ и РБ, а также лиц, ведущих рабочие отношения с этими странами.</p>
 
-    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/BXTq8lIcsjtDa0Hn">
+    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/O5GkLWV6tgttbXeU">
       <input class="tariff-modal__input" type="text" name="name" placeholder="Ваше Имя" autocomplete="name" required />
 
       <div class="tariff-modal__checks">
@@ -803,7 +826,7 @@
 
     <p class="tariff-modal__notice">Клуб открыт для украиноязычных и русскоязычных участников со всего мира, кроме граждан РФ и РБ, а также лиц, ведущих рабочие отношения с этими странами.</p>
 
-    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/mJwNEQ73CLkBgzum">
+    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/K7KjHcODmvRvdZMI">
       <input class="tariff-modal__input" type="text" name="name" placeholder="Ваше Имя" autocomplete="name" required />
 
       <div class="tariff-modal__checks">
@@ -849,10 +872,11 @@
   <script src="js/video-modal.js"></script>
   <script src="js/tariff-modal.js"></script>
   <script src="js/club-contents-accordion.js"></script>
+  <script src="js/gift-certificate-reveal.js"></script>
   <script src="js/testimonials.js"></script>
   <script src="js/what-if-nav.js"></script>
   <div class="cookie-banner" data-cookie-banner hidden>
-    <img loading="eager" class="cookie-banner__icon" src="images/8c315204974a834520faab19f4fdd0ed (фон удален).webp" alt="" aria-hidden="true" />
+    <img loading="lazy" class="cookie-banner__icon" src="images/8c315204974a834520faab19f4fdd0ed (фон удален).webp" alt="" aria-hidden="true" />
     <p class="cookie-banner__text">Мы используем файлы cookie для улучшения работы сайта. Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>.</p>
     <button class="btn-cta cookie-banner__accept" type="button" data-cookie-accept>Хорошо</button>
   </div>

@@ -235,9 +235,10 @@
     aspect-ratio: 375 / 700;
   }
 
-  /* +16px per direct request, on top of the original 38%. */
+  /* +16px, then another +16px per direct request (32px total), on top
+     of the original 38%. */
   .hero__stack {
-    top: calc(38% + 16px);
+    top: calc(38% + 32px);
   }
 
   /* 12px below the button's own bottom edge, held at any width within
@@ -250,11 +251,11 @@
      width in the 341–767.98px range (verified: as low as ~0.6px at
      360×640) — the base .hero__social-proof rule's top:85.2% was tuned
      for the pre-20px-shift tall-phone layout and no longer applies now
-     that each mobile bucket moves the button independently. The +16px
-     here mirrors .hero__stack's own +16px above, keeping the 12px gap
-     between them intact (283.65px + 16px = 299.65px). */
+     that each mobile bucket moves the button independently. The +32px
+     here mirrors .hero__stack's own +32px above, keeping the 12px gap
+     between them intact (283.65px + 32px = 315.65px). */
   .hero__social-proof {
-    top: calc(38% + 299.65px);
+    top: calc(38% + 315.65px);
   }
 
   /* 90% of .hero__stack's width — shrinks the photo/card/pin cluster by
@@ -265,13 +266,16 @@
   }
 
   /* Raised 20px off the section's own bottom edge per direct request —
-     base rule is bottom:0. */
+     base rule is bottom:0. Kept dead-center on the viewport (plain
+     left:50% + the base rule's translateX(-50%), no extra offset) per
+     direct request — .video-teaser__bg/.club-contents__bg below stay
+     centered the same plain way too, so all three still line up. */
   .hero__torn-edge {
     bottom: 20px;
   }
 
   /* Mobile now loads a dedicated portrait crop (index.html's <picture>
-     source, images/hero-bg-mobile.png) instead of the desktop photo —
+     source, images/hero-bg-mobile.webp) instead of the desktop photo —
      it already has the wordmark and face composed near the top, so
      unlike the old shared-photo era this needs little correction: just
      object-position biased toward the top so cover crops from the
@@ -318,16 +322,17 @@
     aspect-ratio: 375 / 820;
   }
 
-  /* +16px per direct request, on top of the existing +20px. */
+  /* +16px, then another +16px per direct request (52px total), on top
+     of the existing +20px. */
   .hero__stack {
-    top: calc(41% + 36px);
+    top: calc(41% + 52px);
   }
 
   /* Same calc() approach as the base bucket above, mirroring this
      bucket's own .hero__stack top plus the same fixed 283.65px (content
-     height + 12px gap), both bumped +16px per direct request. */
+     height + 12px gap), both bumped +32px total per direct request. */
   .hero__social-proof {
-    top: calc(41% + 319.65px);
+    top: calc(41% + 335.65px);
   }
 
   /* Same dedicated mobile image as the base bucket above — no bucket-
@@ -338,47 +343,45 @@
   }
 }
 
-/* Extra compaction only below 341px width (iPhone SE 1st-gen and similar
-   320px-wide devices — a vanishing sliver of real traffic today). At
-   this width the cookie banner's text wraps to more lines and grows
-   taller, so the 700/38% numbers above stop being enough to clear it;
-   rather than crushing the much more common 360–767px range further to
-   chase this one edge case, it gets its own tighter values instead.
-
-   Known accepted trade-off at this width only (pre-dedicated-mobile-photo
-   era): the wordmark-to-face distance used to be fixed within the shared
-   desktop photo, leaving no crop that cleared BOTH the cookie banner
-   below the button AND full headroom above the face — now moot since
-   mobile loads its own purpose-cropped image (see the base bucket's own
-   comment above), but the aspect-ratio/top values below are still tuned
-   independently for this width and left as they are. */
-@media (max-width: 340.98px) {
+/* Narrow AND tall (≤340.98px wide, ≥700px CSS height — e.g. some 320-360px-
+   wide Android phones with a long screen): the 820-height bucket above was
+   tuned against wider phones' text wrap, not this width's 5-line wrap (see
+   the 340.98px-wide/<700px-tall bucket below for the same wrap issue) — its
+   own top: calc(41% + 335.65px) still ran the text 10-40px past .hero's
+   bottom at this intersection. Taller box reclaims that room the same way. */
+@media (max-width: 340.98px) and (min-height: 700px) {
   .hero {
-    aspect-ratio: 375 / 620;
+    aspect-ratio: 375 / 930;
   }
+}
 
-  /* +16px per direct request, on top of the original 34%. */
-  .hero__stack {
-    top: calc(34% + 16px);
-  }
+/* Below 341px width (iPhone SE 1st-gen and similar 320px-wide devices) this
+   used to apply its own more aggressive 620/34%/-45px compaction on top of
+   the base <768px bucket. That extra squeeze was tuned against an older
+   hero-bg-mobile.webp crop; against the current image it raises the baked-in
+   "Content" wordmark straight into the eyebrow/lang-switch row above it —
+   an empirical overlap, not just a tight fit. Reusing the base bucket's own
+   700/38%/-20px values here removes the collision; the section just runs a
+   little taller and scrolls slightly further on this width, which is the
+   accepted trade-off over elements sitting on top of each other.
 
-  /* Same calc() approach as the base bucket above, mirroring this
-     bucket's own .hero__stack top plus the same fixed 283.65px, both
-     bumped +16px per direct request. */
-  .hero__social-proof {
-    top: calc(34% + 299.65px);
-  }
-
-  /* Same dedicated mobile image as the other two buckets, but this
-     bucket's shorter box needs a bigger raise to clear the card — a
-     middle ground: any less and the chin still grazes the card, any
-     more starts crowding the "Content" wordmark into the eyebrow/
-     lang-switch row above it (checked empirically). Bumped -35px→-45px
-     after the source image was re-cropped shorter (see base bucket's
-     own comment above). */
-  .hero__bg {
-    object-position: 50% 0%;
-    transform: translateY(-45px);
+   That still leaves one gap at this width specifically: .hero__social-proof
+   (700+ участниц...) wraps to 5 lines instead of 4 below ~341px (its width
+   is a % of the viewport, so the same text gets less room per line), and
+   the taller text block runs past .hero's own bottom edge — genuinely
+   clipped by the section's overflow:hidden, not just visually crowded by
+   the torn edge (measured via Playwright: at 320px wide the text's own
+   bottom sits 33px past .hero's bottom; by 341px it already clears with
+   room to spare, which is exactly why 340.98px was already the threshold
+   here). Taller aspect-ratio below reclaims that room — .hero__stack/
+   .hero__social-proof's top: calc(38% + Npx) rules above need no change,
+   the % term alone grows with the taller box. Capped to max-height:699.98px
+   so it doesn't fight the taller-phone bucket above on a narrow-but-tall
+   device — that bucket already has more height budget, its own 820 should
+   win there rather than being overridden by this 760 on source order. */
+@media (max-width: 340.98px) and (max-height: 699.98px) {
+  .hero {
+    aspect-ratio: 375 / 830;
   }
 }
 

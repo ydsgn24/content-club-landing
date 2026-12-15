@@ -1,2 +1,4 @@
 .DS_Store
 0720.mov
+node_modules/
+*.zip
