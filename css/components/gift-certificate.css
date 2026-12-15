@@ -28,6 +28,44 @@
   overflow: hidden;
 }
 
+/* Striped backdrop (client request, not in Figma): the site's plain-stripe
+   asset — same one .video-teaser__bg uses on mobile — at reduced opacity,
+   faded out at the top and bottom so it melts into the plain cream-pale
+   sections around it. Same fixed-1440px / scale-above-1440 rule as the
+   other striped backgrounds; stripes don't vary along Y, so repeat-y is
+   seamless for any section height. */
+.gift-certificate__bg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1440px;
+  height: 100%;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: url('../../images/background-photom.webp');
+  background-repeat: repeat-y;
+  background-position: top center;
+  background-size: 1440px auto;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
+}
+
+@media (min-width: 1440px) {
+  .gift-certificate__bg {
+    left: 0;
+    width: 100%;
+    background-size: 100% auto;
+    transform: none;
+  }
+}
+
+.gift-certificate__inner {
+  position: relative;
+  z-index: 1;
+}
+
 .gift-certificate__stage {
   position: relative;
   width: 375px;
