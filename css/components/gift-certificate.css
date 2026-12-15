@@ -18,7 +18,9 @@
 
 .gift-certificate {
   position: relative;
-  padding: 25px 0 26px;
+  /* Figma frame has 25px/26px; 120px top and bottom by client request,
+     on every breakpoint. */
+  padding: 120px 0;
   background: var(--color-cream-pale);
   /* The stage is a fixed 375px (Figma's coordinates); on narrower phones
      its transparent side margins would otherwise widen the page. Nothing
@@ -101,8 +103,8 @@
 }
 
 /* Figma: 287×61 pill, centred +4px, its top 46px above the stage's bottom
-   (overlapping the envelope). Sentence case 16px — unlike the site's
-   default uppercase 17px .btn-cta. */
+   (overlapping the envelope). Text style is the site's standard .btn-cta
+   (uppercase 17px) by client request, not Figma's sentence-case 16px. */
 .gift-certificate__cta {
   display: flex;
   position: relative;
@@ -113,19 +115,11 @@
   height: 61px;
   margin: -46px auto 0;
   padding: 10px;
-  font-size: 16px;
-  letter-spacing: -0.16px;
-  text-transform: none;
-  color: var(--color-cream);
 }
 
 /* No desktop frame in Figma — scale the mobile composition up as a whole
    so its proportions stay exact. */
 @media (min-width: 768px) {
-  .gift-certificate {
-    padding: 40px 0 56px;
-  }
-
   .gift-certificate__inner {
     zoom: 1.25;
   }
