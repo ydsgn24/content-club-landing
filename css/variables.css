@@ -18,6 +18,9 @@
   --color-dusty-blue: #9bbbcf;
   --color-sky-pale: #d0dfef;
   --color-dot-inactive: #d9d2c7;
+  /* Not in the Figma collection: the blue-grey stripe of background-photo(m).webp,
+     sampled from the asset so CSS-drawn stripes (gift-certificate.css) match it. */
+  --color-stripe: #d7dcd9;
 
   --color-brown: #251c15;
   --color-brown-70: rgba(37, 28, 21, 0.7);

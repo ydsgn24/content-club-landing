@@ -1,10 +1,15 @@
 /* section-gift-certificate — Figma node 424:102 (mobile, 375×482).
-   Only a mobile frame exists in Figma: tablet/desktop reuse the same
-   composition, just scaled up (see the media query at the bottom).
+   Only a mobile frame exists in Figma: tablet/desktop scale the envelope
+   composition up a little (see --gift-zoom below); the CTA uses the site's
+   own desktop button size instead of being scaled with it.
 
    Deliberate deviations from Figma:
    - Figma's frame fill is #f5efe5; the section uses --color-cream-pale
      (#f6eee2) like its neighbours, so no visible seam between sections.
+   - 120px top/bottom padding (Figma frame: 25/26px) and the soft striped
+     backdrop are client requests, not in the Figma frame.
+   - CTA text uses the standard .btn-cta style (uppercase 17px, 20px on
+     desktop like the other big CTAs), not Figma's sentence-case 16px.
    - Figma's envelope is one flattened photo (letter already inside). It is
      split into two layers so the letter can slide out of the pocket:
        gift-certificate-letter.webp   — the paper (plus a plain paper-tone
@@ -17,48 +22,40 @@
      (img 141.15% tall, top -35.48%). */
 
 .gift-certificate {
+  /* Scale of the envelope composition (stage) per breakpoint. */
+  --gift-zoom: 1;
+
   position: relative;
-  /* Figma frame has 25px/26px; 120px top and bottom by client request,
-     on every breakpoint. */
   padding: 120px 0;
   background: var(--color-cream-pale);
   /* The stage is a fixed 375px (Figma's coordinates); on narrower phones
      its transparent side margins would otherwise widen the page. Nothing
      sticky lives in here, so hiding overflow on this section is safe. */
   overflow: hidden;
+  /* Skip rendering work for this block until it's near the viewport.
+     "auto" makes the browser remember the real height once rendered, so
+     the placeholder size only matters before the first render. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 671px;
 }
 
-/* Striped backdrop (client request, not in Figma): the site's plain-stripe
-   asset — same one .video-teaser__bg uses on mobile — at reduced opacity,
-   faded out at the top and bottom so it melts into the plain cream-pale
-   sections around it. Same fixed-1440px / scale-above-1440 rule as the
-   other striped backgrounds; stripes don't vary along Y, so repeat-y is
-   seamless for any section height. */
+/* Striped backdrop, drawn in CSS rather than loading an image: 30px
+   blue-grey stripe / 30px gap — the same geometry and colour as
+   background-photo(m).webp used by the other striped sections. Faded at the
+   top and bottom so it melts into the plain cream-pale sections around it. */
 .gift-certificate__bg {
   position: absolute;
-  left: 50%;
-  top: 0;
-  width: 1440px;
-  height: 100%;
-  max-width: none;
-  transform: translateX(-50%);
+  inset: 0;
   pointer-events: none;
   opacity: 0.55;
-  background-image: url('../../images/background-photom.webp');
-  background-repeat: repeat-y;
-  background-position: top center;
-  background-size: 1440px auto;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-stripe) 0 30px,
+    transparent 30px 60px
+  );
+  background-position: calc(50% - 15px) 0;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
-}
-
-@media (min-width: 1440px) {
-  .gift-certificate__bg {
-    left: 0;
-    width: 100%;
-    background-size: 100% auto;
-    transform: none;
-  }
 }
 
 .gift-certificate__inner {
@@ -74,6 +71,7 @@
      phones narrower than 375px, where auto margins would collapse to 0. */
   left: 50%;
   margin-left: -187.5px;
+  zoom: var(--gift-zoom);
 }
 
 .gift-certificate__letter,
@@ -141,30 +139,38 @@
 }
 
 /* Figma: 287×61 pill, centred +4px, its top 46px above the stage's bottom
-   (overlapping the envelope). Text style is the site's standard .btn-cta
-   (uppercase 17px) by client request, not Figma's sentence-case 16px. */
+   (overlapping the envelope). The overlap/offset follow the stage's zoom;
+   the button itself is not zoomed. */
 .gift-certificate__cta {
   display: flex;
   position: relative;
   z-index: 3;
-  left: 4px;
+  left: calc(4px * var(--gift-zoom));
   width: 287px;
   max-width: calc(100% - 32px);
-  height: 61px;
-  margin: -46px auto 0;
+  min-height: 61px;
+  margin: calc(-46px * var(--gift-zoom)) auto 0;
   padding: 10px;
 }
 
-/* No desktop frame in Figma — scale the mobile composition up as a whole
-   so its proportions stay exact. */
 @media (min-width: 768px) {
-  .gift-certificate__inner {
-    zoom: 1.25;
+  .gift-certificate {
+    --gift-zoom: 1.1;
+    contain-intrinsic-size: auto 708px;
   }
 }
 
+/* Same size as the site's other big desktop CTAs (.closing-cta__cta,
+   .keyhole-bonus__cta): 376×80, 20px. */
 @media (min-width: 1180px) {
-  .gift-certificate__inner {
-    zoom: 1.4;
+  .gift-certificate {
+    --gift-zoom: 1.2;
+    contain-intrinsic-size: auto 764px;
+  }
+
+  .gift-certificate__cta {
+    width: 376px;
+    min-height: 80px;
+    font-size: 20px;
   }
 }
