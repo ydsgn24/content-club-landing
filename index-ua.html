@@ -400,7 +400,7 @@
         <img loading="lazy" class="gift-certificate__seal" src="images/gift-certificate-seal.webp" alt="" aria-hidden="true" width="91" height="91" />
       </div>
 
-      <a class="btn-cta gift-certificate__cta" href="https://t.me/yuvladi_bot?start=wCfOi2mhR13A6awlgSIqe4NKgNk83ThG">Подарувати сертифікат</a>
+      <a class="btn-cta gift-certificate__cta" data-setting="link-gift" href="https://t.me/yuvladi_bot?start=wCfOi2mhR13A6awlgSIqe4NKgNk83ThG">Подарувати сертифікат</a>
     </div>
   </section>
 
@@ -516,7 +516,7 @@
         <div class="pricing__card-body">
           <p class="pricing__desc"><strong>Повний доступ до матеріалів</strong> клубу з щомісячним продовженням<br /><br />(скасувати можна в будь-який момент)</p>
           <p class="pricing__desc pricing__desc--desktop"><strong>Повний доступ</strong><br />до всіх кімнат клубу.</p>
-          <p class="pricing__price"><span class="pricing__amount pricing__amount--mobile">25</span><span class="pricing__amount pricing__amount--desktop">25</span><span class="pricing__currency">€</span></p>
+          <p class="pricing__price"><span class="pricing__amount pricing__amount--mobile" data-setting="price-1m">25</span><span class="pricing__amount pricing__amount--desktop" data-setting="price-1m">25</span><span class="pricing__currency">€</span></p>
           <button class="btn-cta" type="button" data-open-tariff-modal="1m">Вступити в клуб</button>
         </div>
       </article>
@@ -526,7 +526,7 @@
         <div class="pricing__card-body">
           <p class="pricing__desc"><strong>Повний доступ до матеріалів</strong> клубу з продовженням раз на 3 місяці<br /><br />(скасувати можна в будь-який момент)</p>
           <p class="pricing__desc pricing__desc--desktop"><strong>Повний доступ</strong><br />на 90 днів</p>
-          <p class="pricing__price"><span class="pricing__amount">75</span><span class="pricing__currency">€</span></p>
+          <p class="pricing__price"><span class="pricing__amount" data-setting="price-3m">75</span><span class="pricing__currency">€</span></p>
           <button class="btn-cta" type="button" data-open-tariff-modal="3m">Вступити в клуб</button>
         </div>
       </article>
@@ -536,7 +536,7 @@
         <div class="pricing__card-body">
           <p class="pricing__desc"><strong>Повний доступ до матеріалів</strong> клубу з продовженням раз на 6 місяців<br /><br />(скасувати можна в будь-який момент)</p>
           <p class="pricing__desc pricing__desc--desktop"><strong>Повний доступ</strong><br />на півроку</p>
-          <p class="pricing__price"><span class="pricing__amount">150</span><span class="pricing__currency">€</span></p>
+          <p class="pricing__price"><span class="pricing__amount" data-setting="price-6m">150</span><span class="pricing__currency">€</span></p>
           <button class="btn-cta" type="button" data-open-tariff-modal="6m">Вступити в клуб</button>
         </div>
       </article>
@@ -546,7 +546,7 @@
         <div class="pricing__card-body">
           <p class="pricing__desc">Повний доступ до клубу<br />на цілий рік</p>
           <p class="pricing__desc pricing__desc--desktop">Повний доступ до клубу<br />на цілий рік</p>
-          <p class="pricing__price"><span class="pricing__amount">240</span><span class="pricing__currency">€</span></p>
+          <p class="pricing__price"><span class="pricing__amount" data-setting="price-12m">240</span><span class="pricing__currency">€</span></p>
           <button class="btn-cta" type="button" data-open-tariff-modal="12m">Вступити в клуб</button>
         </div>
         <img loading="lazy" class="pricing__badge pricing__badge--12m" src="images/40 укр.png" alt="Економія 40 євро" />
@@ -705,7 +705,7 @@
 
     <h2 class="tariff-modal__title">Тариф<br />на 1 місяць</h2>
 
-    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/GamHyI3GxcGbF8GY">
+    <form class="tariff-modal__form" data-setting="link-1m" data-checkout-url="https://app.zenedu.io/l/p/GamHyI3GxcGbF8GY">
       <input class="tariff-modal__input" type="text" name="name" placeholder="Ваше ім'я" autocomplete="name" required />
 
       <div class="tariff-modal__checks">
@@ -733,7 +733,7 @@
 
     <h2 class="tariff-modal__title">Тариф<br />на 3 місяці</h2>
 
-    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/Vf43TDR4UT8VgRZw">
+    <form class="tariff-modal__form" data-setting="link-3m" data-checkout-url="https://app.zenedu.io/l/p/Vf43TDR4UT8VgRZw">
       <input class="tariff-modal__input" type="text" name="name" placeholder="Ваше ім'я" autocomplete="name" required />
 
       <div class="tariff-modal__checks">
@@ -761,7 +761,7 @@
 
     <h2 class="tariff-modal__title">Тариф<br />на 6 місяців</h2>
 
-    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/O5GkLWV6tgttbXeU">
+    <form class="tariff-modal__form" data-setting="link-6m" data-checkout-url="https://app.zenedu.io/l/p/O5GkLWV6tgttbXeU">
       <input class="tariff-modal__input" type="text" name="name" placeholder="Ваше ім'я" autocomplete="name" required />
 
       <div class="tariff-modal__checks">
@@ -789,7 +789,7 @@
 
     <h2 class="tariff-modal__title">Тариф<br />на 12 місяців</h2>
 
-    <form class="tariff-modal__form" data-checkout-url="https://app.zenedu.io/l/p/K7KjHcODmvRvdZMI">
+    <form class="tariff-modal__form" data-setting="link-12m" data-checkout-url="https://app.zenedu.io/l/p/K7KjHcODmvRvdZMI">
       <input class="tariff-modal__input" type="text" name="name" placeholder="Ваше ім'я" autocomplete="name" required />
 
       <div class="tariff-modal__checks">

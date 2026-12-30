@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Настройки сайта — Content Club</title>
+  <link rel="icon" type="image/png" href="../images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../Jost-UA-Patch/style.css" />
+  <link rel="stylesheet" href="../KudryashevHeadline-Sans/style.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components/button.css" />
+  <link rel="stylesheet" href="../css/components/admin.css" />
+</head>
+<body class="admin">
+  <main class="admin__wrap">
+    <h1 class="admin__title">Настройки сайта</h1>
+    <p class="admin__lead">Цены и ссылки на оплату для русской и украинской версий Content Club.</p>
+
+    <form class="admin__card admin__login" data-admin-login>
+      <label class="admin__field">
+        <span class="admin__label">Пароль</span>
+        <input class="admin__input" type="password" name="password" autocomplete="current-password" required />
+      </label>
+      <p class="admin__status" role="status" data-admin-login-status></p>
+      <button class="btn-cta admin__submit" type="submit">Войти</button>
+    </form>
+
+    <form class="admin__card admin__form" data-admin-form hidden novalidate>
+      <fieldset class="admin__group">
+        <legend class="admin__group-title">Цены, €</legend>
+        <p class="admin__hint">Меняются на карточках тарифов и в описании сайта для поиска («Тарифы от …€/мес»).</p>
+        <div class="admin__prices">
+          <label class="admin__field">
+            <span class="admin__label">1 месяц</span>
+            <input class="admin__input" name="price-1m" inputmode="numeric" pattern="[0-9]*" required />
+            <span class="admin__error" data-error-for="price-1m"></span>
+          </label>
+          <label class="admin__field">
+            <span class="admin__label">3 месяца</span>
+            <input class="admin__input" name="price-3m" inputmode="numeric" pattern="[0-9]*" required />
+            <span class="admin__error" data-error-for="price-3m"></span>
+          </label>
+          <label class="admin__field">
+            <span class="admin__label">6 месяцев</span>
+            <input class="admin__input" name="price-6m" inputmode="numeric" pattern="[0-9]*" required />
+            <span class="admin__error" data-error-for="price-6m"></span>
+          </label>
+          <label class="admin__field">
+            <span class="admin__label">12 месяцев</span>
+            <input class="admin__input" name="price-12m" inputmode="numeric" pattern="[0-9]*" required />
+            <span class="admin__error" data-error-for="price-12m"></span>
+          </label>
+        </div>
+        <p class="admin__hint">Плашка «Экономия 40 евро» на годовом тарифе — картинка, она сама не меняется. Если меняете цены, напишите дизайнеру.</p>
+      </fieldset>
+
+      <fieldset class="admin__group">
+        <legend class="admin__group-title">Ссылки на оплату</legend>
+        <label class="admin__field">
+          <span class="admin__label">1 месяц</span>
+          <input class="admin__input" name="link-1m" type="url" required />
+          <span class="admin__error" data-error-for="link-1m"></span>
+        </label>
+        <label class="admin__field">
+          <span class="admin__label">3 месяца</span>
+          <input class="admin__input" name="link-3m" type="url" required />
+          <span class="admin__error" data-error-for="link-3m"></span>
+        </label>
+        <label class="admin__field">
+          <span class="admin__label">6 месяцев</span>
+          <input class="admin__input" name="link-6m" type="url" required />
+          <span class="admin__error" data-error-for="link-6m"></span>
+        </label>
+        <label class="admin__field">
+          <span class="admin__label">12 месяцев</span>
+          <input class="admin__input" name="link-12m" type="url" required />
+          <span class="admin__error" data-error-for="link-12m"></span>
+        </label>
+        <label class="admin__field">
+          <span class="admin__label">День открытых дверей</span>
+          <input class="admin__input" name="link-dod" type="url" required />
+          <span class="admin__error" data-error-for="link-dod"></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="admin__group">
+        <legend class="admin__group-title">Подарочный сертификат</legend>
+        <label class="admin__field">
+          <span class="admin__label">Ссылка кнопки «Подарить сертификат»</span>
+          <input class="admin__input" name="link-gift" type="url" required />
+          <span class="admin__error" data-error-for="link-gift"></span>
+        </label>
+      </fieldset>
+
+      <p class="admin__status" role="status" data-admin-status></p>
+      <button class="btn-cta admin__submit" type="submit">Сохранить</button>
+      <p class="admin__hint admin__hint--center">После сохранения сайт обновится примерно через 1–2 минуты.</p>
+    </form>
+  </main>
+
+  <script src="../js/admin-settings.js"></script>
+</body>
+</html>

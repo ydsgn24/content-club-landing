@@ -1,0 +1,154 @@
+/* /admin — prices & checkout links editor (not part of the landing page,
+   no Figma frame). Uses the site's own tokens, Jost and .btn-cta so it
+   looks like part of the same brand. */
+
+.admin {
+  min-height: 100vh;
+  background: var(--color-cream-pale);
+  color: var(--color-navy);
+  font-family: 'Jost', sans-serif;
+}
+
+.admin__wrap {
+  width: min(100% - 32px, 560px);
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.admin__title {
+  margin: 0;
+  font-family: 'Kudryashev Display', serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.4px;
+  text-align: center;
+}
+
+.admin__lead {
+  margin: 12px 0 32px;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--color-navy-70);
+}
+
+.admin__card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: 0 1px 0 var(--color-dot-inactive);
+}
+
+.admin__card[hidden] {
+  display: none;
+}
+
+.admin__group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.admin__group-title {
+  margin-bottom: 4px;
+  padding: 0;
+  font-family: 'Kudryashev Display', serif;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.admin__prices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.admin__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-navy-80);
+}
+
+.admin__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-dot-inactive);
+  border-radius: 999px;
+  background: var(--color-cream-pale);
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-navy);
+}
+
+.admin__input:focus-visible {
+  outline: 2px solid var(--color-dusty-blue);
+  outline-offset: 1px;
+}
+
+.admin__input--invalid {
+  border-color: var(--color-maroon);
+}
+
+.admin__error {
+  min-height: 0;
+  font-size: 13px;
+  color: var(--color-maroon);
+}
+
+.admin__error:empty {
+  display: none;
+}
+
+.admin__hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-navy-70);
+}
+
+.admin__hint--center {
+  text-align: center;
+}
+
+.admin__status {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.admin__status:empty {
+  display: none;
+}
+
+.admin__status--ok {
+  color: var(--color-card-olive);
+}
+
+.admin__status--error {
+  color: var(--color-maroon);
+}
+
+.admin__submit {
+  align-self: center;
+  width: min(100%, 313px);
+}
+
+.admin__submit[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
